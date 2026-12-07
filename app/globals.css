@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Palette taken from handloom textiles: indigo dye, marigold, madder red, leaf green. */
+@theme {
+  --color-ink: #1c2654;
+  --color-muted: #59617f;
+  --color-paper: #f4f5f9;
+  --color-line: #dbdfeb;
+  --color-dye: #3343b0;
+  --color-dye-dark: #26338c;
+  --color-marigold: #e3a008;
+  --color-marigold-ink: #7f5300;
+  --color-madder: #b42318;
+  --color-leaf: #2f7a4d;
+
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Header texture: a fine warp-and-weft grid, like woven cotton. */
+.weave {
+  background-color: var(--color-ink);
+  background-image:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.055) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.045) 0 2px, transparent 2px 5px);
+}
+
+/* The "par": a striped border like the edge of a saree. */
+.par {
+  height: 10px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-marigold) 0 4px,
+    var(--color-ink) 4px 5px,
+    var(--color-madder) 5px 8px,
+    var(--color-ink) 8px 10px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
