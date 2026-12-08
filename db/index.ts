@@ -1,18 +1,21 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
-import * as schema from "./schema";
+import { relations } from "./relations";
 
-// One shared connection pool. In development, Next.js reloads modules on every
-// change, so we keep the pool on globalThis to avoid opening new connections each time.
-const globalForPg = globalThis as unknown as { pgPool?: Pool };
+if (!process.env.DATABASE_URL) {
+  throw new Error("DATABASE_URL is not set");
+}
+
+const globalForDb = globalThis as unknown as { pool?: Pool };
 
 const pool =
-  globalForPg.pgPool ??
+  globalForDb.pool ??
   new Pool({
     connectionString: process.env.DATABASE_URL,
     max: 10,
+    connectionTimeoutMillis: 5000,
   });
 
-if (process.env.NODE_ENV !== "production") globalForPg.pgPool = pool;
+if (process.env.NODE_ENV !== "production") globalForDb.pool = pool;
 
-export const db = drizzle({ client: pool, schema });
+export const db = drizzle({ client: pool, relations });
